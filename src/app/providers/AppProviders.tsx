@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { appConfig } from '@app/config';
 import { createHttpClient } from '@shared/lib';
-import { attachSessionInterceptors, logoutSession, refreshSession, useSessionStore } from '@entities/session';
 
 import { BackdropProvider } from './BackdropProvider';
 import { HttpClientProvider } from './HttpClientProvider';
@@ -15,17 +14,6 @@ interface AppProvidersProps {
 }
 
 const httpClient = createHttpClient({ baseURL: appConfig.apiUrl });
-const setSessionStatus = useSessionStore.getState().setStatus;
-attachSessionInterceptors(httpClient, {
-  refreshSession: async () => {
-    await refreshSession(httpClient);
-    setSessionStatus('authenticated');
-  },
-  onSessionExpired: () => {
-    setSessionStatus('unauthenticated');
-    void logoutSession(httpClient);
-  },
-});
 
 export const AppProviders = ({ children }: AppProvidersProps) => {
   return (

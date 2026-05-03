@@ -8,4 +8,4 @@ export {
   DEFAULT_STALE_TIME_MS,
 } from './api';
 export { getDesignTokens, getThemeTokens } from './theme';
-export { getUserRoute, routePaths } from './routes';
+export { routePaths } from './routes';

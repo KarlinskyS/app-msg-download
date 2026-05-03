@@ -17,7 +17,7 @@ export const locales = {
   ar,
 } as const satisfies Record<string, Translations>;
 
-export const defaultLocale = 'en' as const;
+export const defaultLocale = 'he' as const;
 
 export type LocaleKey = keyof typeof locales;
 

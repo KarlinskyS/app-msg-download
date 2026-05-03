@@ -5,12 +5,12 @@ import { renderWithProviders, useTranslation } from '@shared/lib';
 
 const TestComponent = () => {
   const { t } = useTranslation();
-  return <button type="button">{t('homePage.showToast')}</button>;
+  return <button type="button">{t('homePage.downloadButton')}</button>;
 };
 
 describe('renderWithProviders', () => {
   it('renders translations when wrapped with providers', () => {
-    const expected = locales[defaultLocale].homePage.showToast;
+    const expected = locales[defaultLocale].homePage.downloadButton;
 
     renderWithProviders(<TestComponent />);
 
